@@ -146,8 +146,13 @@ ul, ol {
   font-size: 0.825rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--color-accent);
+  color: var(--color-accent-dark);
   margin-bottom: var(--space-sm);
+}
+
+.section-dark .section-subtitle,
+.hero-section .section-subtitle {
+  color: var(--color-accent);
 }
 
 .section-title {
@@ -247,7 +252,8 @@ ul, ol {
 .text-center { text-align: center; }
 .text-left { text-align: left; }
 .text-right { text-align: right; }
-.text-gold { color: var(--color-accent) !important; }
+.text-gold,
+.text-accent { color: var(--color-accent) !important; }
 .text-black { color: #0B1120 !important; }
 .text-muted { color: var(--color-text-muted); }
 
@@ -264,10 +270,21 @@ ul, ol {
   letter-spacing: 0.05em;
 }
 
-.badge-gold {
+.badge-gold,
+.badge-accent {
   background: var(--color-accent-subtle);
-  color: #B38E22;
-  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: var(--color-accent-dark);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+}
+
+.section-dark .badge-gold,
+.section-dark .badge-accent,
+.hero-section .badge-gold,
+.hero-section .badge-accent,
+.site-footer .badge-gold,
+.site-footer .badge-accent {
+  color: #93C5FD;
+  border-color: rgba(96, 165, 250, 0.50);
 }
 
 .badge-dark {

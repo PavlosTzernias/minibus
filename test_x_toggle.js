@@ -22,7 +22,7 @@ function testXToggle() {
   check(css.includes('.mobile-toggle.active span:nth-child(1) {') && css.includes('top: 21px;') && css.includes('rotate(45deg);'), 'line 1 meets at top: 21px and rotates 45deg');
   check(css.includes('.mobile-toggle.active span:nth-child(3) {') && css.includes('top: 21px;') && css.includes('rotate(-45deg);'), 'line 3 meets at top: 21px and rotates -45deg');
   check(css.includes('.mobile-toggle.active span:nth-child(2) {') && css.includes('opacity: 0;'), 'line 2 disappears cleanly in active state');
-  check(css.includes('.mobile-toggle.active {') && css.includes('rgba(212, 175, 55'), 'mobile-toggle.active has luxury gold circular highlight');
+  check(css.includes('.mobile-toggle.active {') && css.includes('rgba(96, 165, 250'), 'mobile-toggle.active has light blue circular highlight');
 
   console.log(`\nTEST RESULTS: ${failures === 0 ? 'ALL PASSED!' : `${failures} FAILURES`}`);
   if (failures > 0) process.exit(1);

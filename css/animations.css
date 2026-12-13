@@ -25,9 +25,10 @@
   box-shadow: 0 4px 16px rgba(37, 211, 102, 0.4);
 }
 
-/* Static badge gold style (No infinite GPU compositor loop) */
-.badge-gold-pulse {
-  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+/* Static badge accent style (No infinite GPU compositor loop) */
+.badge-gold-pulse,
+.badge-accent-pulse {
+  box-shadow: 0 0 12px rgba(96, 165, 250, 0.30);
 }
 
 /* Accessibility: Respect Reduced Motion */

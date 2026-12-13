@@ -9,11 +9,11 @@
   --color-primary-dark: #050811;   /* Ultra Dark Navy */
   --color-surface-dark: #111827;   /* Section Dark Background */
   
-  --color-accent: #D4AF37;         /* Warm Champagne Gold */
-  --color-accent-hover: #E5C158;   /* Light Gold Hover */
-  --color-accent-dark: #B38E22;    /* Deep Gold Active */
-  --color-accent-subtle: rgba(212, 175, 55, 0.12); /* Subtle Gold Tint */
-  --color-accent-glow: rgba(212, 175, 55, 0.25);
+  --color-accent: #60A5FA;         /* Executive Light Blue */
+  --color-accent-hover: #7DB9FC;   /* Lighter Sky Blue Hover */
+  --color-accent-dark: #2563EB;    /* Vibrant Blue (High-Contrast on Light Surfaces) */
+  --color-accent-subtle: rgba(96, 165, 250, 0.14); /* Subtle Light Blue Tint */
+  --color-accent-glow: rgba(96, 165, 250, 0.28);
   
   --color-whatsapp: #25D366;       /* Official WhatsApp Green */
   --color-whatsapp-hover: #20BD5A;
@@ -52,7 +52,7 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 4px 16px rgba(11, 17, 32, 0.08);
   --shadow-lg: 0 12px 32px rgba(11, 17, 32, 0.12);
-  --shadow-gold: 0 4px 20px rgba(212, 175, 55, 0.25);
+  --shadow-accent: 0 4px 20px rgba(96, 165, 250, 0.28);
   --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
   
   /* Glassmorphism */

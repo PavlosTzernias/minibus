@@ -88,8 +88,8 @@ const FLEET_DATA = [
   },
   {
     id: "sprinter-vip-16",
-    nameEl: "Mercedes-Benz Sprinter Executive Line",
-    nameEn: "Mercedes-Benz Sprinter Executive Line",
+    nameEl: "Mercedes-Benz Sprinter Executive",
+    nameEn: "Mercedes-Benz Sprinter Executive",
     categoryEl: "VIP Executive Mini Bus (16 + 1 Θέσεις)",
     categoryEn: "VIP Executive Mini Bus (16 + 1 Seats)",
     year: "2024",
@@ -98,7 +98,7 @@ const FLEET_DATA = [
     luggageTextEl: "16 Μεγάλες Βαλίτσες + Χειραποσκευές",
     luggageTextEn: "16 Large Suitcases + Handbags",
     
-    shortDescEl: "Ιδανική επιλογή για μεσαία γκρουπ και επιχειρηματικές αποστολές με εξαιρετική ευελιξία και VIP άνεση.",
+    shortDescEl: "Ιδανική επιλογή για μεσαίου μεγέθους ομάδες, οικογένειες και εταιρικά στελέχη που αναζητούν άνεση και ευελιξία στις διαδρομές της Κρήτης.",
     shortDescEn: "Ideal choice for medium groups and corporate travel with outstanding agility and executive VIP comfort.",
     
     fullDescEl: "Το Mercedes-Benz Sprinter Executive Line 16+1 θέσεων προσφέρει άνεση κορυφαίου επιπέδου με ευρύχωρα δερμάτινα καθίσματα, ατομικό κλιματισμό και άφθονο χώρο αποσκευών για κάθε διαδρομή στην Κρήτη.",
@@ -158,17 +158,17 @@ const FLEET_DATA = [
   },
   {
     id: "v-class-vip-7",
-    nameEl: "Mercedes-Benz V-Class Extra VIP",
-    nameEn: "Mercedes-Benz V-Class Extra VIP",
+    nameEl: "Mercedes-Benz V-Class VIP",
+    nameEn: "Mercedes-Benz V-Class VIP",
     categoryEl: "Ultra VIP Minivan (7 + 1 Θέσεις)",
     categoryEn: "Ultra VIP Minivan (7 + 1 Seats)",
     year: "2024",
     passengers: "7 + 1",
-    luggage: "8",
-    luggageTextEl: "8 Μεγάλες Βαλίτσες + Χειραποσκευές",
-    luggageTextEn: "8 Large Suitcases + Handbags",
+    luggage: "7-8",
+    luggageTextEl: "7-8 Μεγάλες Βαλίτσες + Χειραποσκευές",
+    luggageTextEn: "7-8 Large Suitcases + Handbags",
     
-    shortDescEl: "Η απόλυτη ιδιωτικότητα και πολυτέλεια για οικογένειες, VIP πρόσωπα και private executive tours.",
+    shortDescEl: "Η απόλυτη πολυτέλεια σε premium VIP minivan. Ιδανικό για VIP transfers, honeymooners και ιδιωτικές περιηγήσεις υψηλού κύρους.",
     shortDescEn: "The pinnacle of privacy and prestige for families, VIP dignitaries, and private VIP tours.",
     
     fullDescEl: "Το Mercedes-Benz V-Class Extra VIP προσφέρει συνεδριακή διάταξη σαλονιού (Face-to-Face), πολυτελή δερμάτινα καθίσματα με υποπόδια, ατμοσφαιρικό φωτισμό και κορυφαία ηχομόνωση για ασυναγώνιστη ταξιδιωτική εμπειρία στην Κρήτη.",

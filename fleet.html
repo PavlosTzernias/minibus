@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prevent EL-to-EN language flash on navigation -->
+  <script>
+    try {
+      if (localStorage.getItem("vip_minibus_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1200);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -76,7 +89,7 @@
     </div>
   </section>
 
-  <!-- Fleet Details Container -->
+  <!-- Fleet Details Carousel (Pre-rendered in EL for zero-flicker; dynamically replaced on EN switch via renderer.js) -->
   <section class="section section-light">
     <div class="container">
       <div class="carousel-wrapper" style="margin-bottom: 3.5rem;">
@@ -127,7 +140,7 @@
                   <span class="feature-tag">✓ Θύρες Φόρτισης USB & Type-C</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=sprinter-vip-19" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>
@@ -178,7 +191,7 @@
                   <span class="feature-tag">✓ USB Θύρες Φόρτισης</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=sprinter-vip-16" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>
@@ -229,7 +242,7 @@
                   <span class="feature-tag">✓ Φιμέ Τζάμια Προστασίας</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=v-class-vip-7" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>

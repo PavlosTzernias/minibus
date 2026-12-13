@@ -15,6 +15,10 @@ html {
   background-color: #0B1120; /* Prevents white flash between page navigation */
 }
 
+html.i18n-pending body {
+  opacity: 0;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--color-text-main);

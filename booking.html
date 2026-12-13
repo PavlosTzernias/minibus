@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prevent EL-to-EN language flash on navigation -->
+  <script>
+    try {
+      if (localStorage.getItem("vip_minibus_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1200);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -126,7 +139,7 @@
   <!-- Clean, Uniform Transfer Details Form Section -->
   <section class="section section-white" style="padding-top: 1rem;">
     <div class="container">
-      <div class="grid grid-2" style="grid-template-columns: 1.45fr 0.55fr; gap: 2.5rem; align-items: start;">
+      <div class="booking-layout-grid">
         
         <!-- Form Column -->
         <div class="booking-form-box">
@@ -147,7 +160,7 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label for="field-name" class="form-label" data-i18n="formName">Ονοματεπώνυμο *</label>
-                  <input type="text" id="field-name" name="name" class="form-control" placeholder="π.χ. Νικόλαος Παπαδάκης" required>
+                  <input type="text" id="field-name" name="name" class="form-control" placeholder="π.χ. Νικόλαος Παπαδάκης" data-i18n-placeholder="formNamePlaceholder" required>
                 </div>
 
                 <div class="form-group">
@@ -156,7 +169,7 @@
                 </div>
               </div>
 
-              <div class="form-group" style="margin-top: 1rem; max-width: 50%;">
+              <div class="form-group form-group-half">
                 <label for="field-phone" class="form-label" data-i18n="formPhone">Κινητό Τηλέφωνο (ή WhatsApp) *</label>
                 <input type="tel" id="field-phone" name="phone" class="form-control" placeholder="+30 699 999 9999" required>
               </div>
@@ -227,9 +240,20 @@
                 </div>
               </div>
 
-              <div class="form-group" style="margin-top: 1rem; max-width: 50%;">
-                <label for="field-datetime" class="form-label" data-i18n="formDateTime">Ημερομηνία & Ώρα Παραλαβής *</label>
-                <input type="datetime-local" id="field-datetime" name="datetime" class="form-control" required>
+              <div class="form-grid-2" style="margin-top: 1rem;">
+                <div class="form-group">
+                  <label for="field-datetime" class="form-label" data-i18n="formDateTime">Ημερομηνία & Ώρα Παραλαβής *</label>
+                  <input type="datetime-local" id="field-datetime" name="datetime" class="form-control" required>
+                  <small id="datetime-error-msg" class="field-error-text" style="display: none;"></small>
+                </div>
+
+                <div class="form-group">
+                  <label for="field-trip-type" class="form-label" data-i18n="calcLabelTripType">Τύπος Διαδρομής</label>
+                  <select id="field-trip-type" name="trip_type" class="form-control">
+                    <option value="oneway" data-i18n="calcOptionOneWay">Απλή Μετάβαση</option>
+                    <option value="roundtrip" data-i18n="calcOptionRoundTrip">Μετ' Επιστροφής (-10%)</option>
+                  </select>
+                </div>
               </div>
             </div>
 
@@ -259,7 +283,7 @@
 
               <div class="form-group" style="margin-top: 1.25rem;">
                 <label for="field-notes" class="form-label" data-i18n="formNotes">Αριθμός Πτήσης / Σημειώσεις</label>
-                <textarea id="field-notes" name="notes" class="form-control" rows="3" placeholder="π.χ. Πτήση GQ210 Αθήνα-Ηράκλειο, πινακίδα ονόματος κ.α."></textarea>
+                <textarea id="field-notes" name="notes" class="form-control" rows="3" placeholder="π.χ. Πτήση GQ210 Αθήνα-Ηράκλειο, πινακίδα ονόματος κ.α." data-i18n-placeholder="formNotesPlaceholder"></textarea>
               </div>
             </div>
 
@@ -290,26 +314,26 @@
         <!-- Sidebar Info -->
         <div class="reveal delay-100">
           <div class="card" style="padding: 2rem; background: #F8FAFC; border-radius: var(--radius-md); margin-bottom: 2rem; border: 1px solid #E2E8F0;">
-            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #0B1120;">Διαδικασία Κράτησης Κρήτης</h3>
+            <h3 style="font-size: 1.2rem; margin-bottom: 1rem; color: #0B1120;" data-i18n="bookingStepsTitle">Διαδικασία Κράτησης Κρήτης</h3>
             <ul style="display: flex; flex-direction: column; gap: 1rem; font-size: 0.95rem; color: #0F172A;">
               <li style="display: flex; gap: 0.75rem;">
                 <span style="font-weight: 800; color: var(--color-accent-dark); font-size: 1.1rem;">1.</span>
-                <span><strong>Συμπλήρωση Αιτήματος:</strong> Στέλνετε τα στοιχεία σας μέσω της φόρμας ή με ένα κλικ στο WhatsApp.</span>
+                <span><strong data-i18n="bookingStep1Title">Συμπλήρωση Αιτήματος:</strong> <span data-i18n="bookingStep1Desc">Στέλνετε τα στοιχεία σας μέσω της φόρμας ή με ένα κλικ στο WhatsApp.</span></span>
               </li>
               <li style="display: flex; gap: 0.75rem;">
                 <span style="font-weight: 800; color: var(--color-accent-dark); font-size: 1.1rem;">2.</span>
-                <span><strong>Έλεγχος Διαθεσιμότητας:</strong> Επιβεβαιώνουμε άμεσα τη διαθεσιμότητα του VIP Mini Bus και του οδηγού.</span>
+                <span><strong data-i18n="bookingStep2Title">Έλεγχος Διαθεσιμότητας:</strong> <span data-i18n="bookingStep2Desc">Επιβεβαιώνουμε άμεσα τη διαθεσιμότητα του VIP Mini Bus και του οδηγού.</span></span>
               </li>
               <li style="display: flex; gap: 0.75rem;">
                 <span style="font-weight: 800; color: var(--color-accent-dark); font-size: 1.1rem;">3.</span>
-                <span><strong>Επιβεβαίωση Χωρίς Προκαταβολή:</strong> Λαμβάνετε την τελική επιβεβαίωση. Πληρωμή απευθείας στον οδηγό με κάρτα/μετρητά.</span>
+                <span><strong data-i18n="bookingStep3Title">Επιβεβαίωση Χωρίς Προκαταβολή:</strong> <span data-i18n="bookingStep3Desc">Λαμβάνετε την τελική επιβεβαίωση. Πληρωμή απευθείας στον οδηγό με κάρτα/μετρητά.</span></span>
               </li>
             </ul>
           </div>
 
           <div class="card" style="padding: 1.8rem; background: #FFFFFF; border-radius: var(--radius-md); border: 1px solid #E2E8F0; border-left: 4px solid var(--color-accent);">
-            <h4 style="font-size: 1.1rem; margin-bottom: 0.6rem; color: #0B1120;">Εγγύηση Ακύρωσης</h4>
-            <p style="font-size: 0.9rem; color: #334155; line-height: 1.6;">
+            <h4 style="font-size: 1.1rem; margin-bottom: 0.6rem; color: #0B1120;" data-i18n="bookingCancelTitle">Εγγύηση Ακύρωσης</h4>
+            <p style="font-size: 0.9rem; color: #334155; line-height: 1.6;" data-i18n="bookingCancelDesc">
               Δωρεάν ακύρωση χωρίς καμία χρέωση έως και <strong>24 ώρες</strong> πριν από την προγραμματισμένη ώρα παραλαβής σας στην Κρήτη.
             </p>
           </div>

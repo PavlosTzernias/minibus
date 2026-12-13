@@ -197,14 +197,12 @@ class MiniBusCalculator {
       console.warn("Storage not available", e);
     }
 
-    if (window.location.pathname.includes("booking.html")) {
+    if (document.getElementById("booking-form")) {
       if (typeof window.populateBookingFormFromStorage === "function") {
         window.populateBookingFormFromStorage(bookingPayload);
       }
       const formElement = document.getElementById("booking-form");
-      if (formElement) {
-        formElement.scrollIntoView({ behavior: "smooth" });
-      }
+      formElement.scrollIntoView({ behavior: "smooth" });
     } else {
       const params = new URLSearchParams({
         pickup: pickupId,
@@ -216,6 +214,22 @@ class MiniBusCalculator {
       });
       window.location.href = `booking.html?${params.toString()}`;
     }
+  }
+
+  syncFromPayload(data) {
+    if (!data) return;
+    if (this.pickupSelect && data.pickupId) {
+      const hasOption = Array.from(this.pickupSelect.options).some(o => o.value === data.pickupId);
+      if (hasOption) this.pickupSelect.value = data.pickupId;
+    }
+    if (this.dropoffSelect && data.dropoffId) {
+      const hasOption = Array.from(this.dropoffSelect.options).some(o => o.value === data.dropoffId);
+      if (hasOption) this.dropoffSelect.value = data.dropoffId;
+    }
+    if (this.tripTypeSelect && data.tripType) {
+      this.tripTypeSelect.value = data.tripType === "roundtrip" ? "roundtrip" : "oneway";
+    }
+    this.calculate();
   }
 
   refreshLanguage() {

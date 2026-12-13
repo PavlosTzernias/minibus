@@ -65,11 +65,18 @@
       if (document.getElementById("all-tours-container")) SiteRenderer.renderTours("all-tours-container", null, true);
       if (document.getElementById("home-tours-preview")) SiteRenderer.renderTours("home-tours-preview", null, true);
       SiteRenderer.injectCentralData();
+
+      // Refresh carousel scroll bounds/arrows after dynamic content replacement
+      document.querySelectorAll(".carousel-track").forEach(track => {
+        track.scrollLeft = 0;
+      });
+      window.dispatchEvent(new Event("resize"));
     }
 
     updateBookingDropdownLanguage(lang);
+    updateDatetimeValidationLanguage(lang);
 
-    if (window.siteCalculator && typeof window.siteCalculator.refreshLanguage === "function") {
+    if (!isInitial && window.siteCalculator && typeof window.siteCalculator.refreshLanguage === "function") {
       window.siteCalculator.refreshLanguage();
     }
   }
@@ -111,6 +118,7 @@
 
     const openMenu = () => {
       toggle.classList.add("active");
+      toggle.setAttribute("aria-expanded", "true");
       toggle.setAttribute("aria-label", window.currentLang === "el" ? "Κλείσιμο μενού" : "Close menu");
       toggle.setAttribute("title", window.currentLang === "el" ? "Κλείσιμο μενού" : "Close menu");
       navMenu.classList.add("open");
@@ -121,6 +129,7 @@
 
     const closeMenu = () => {
       toggle.classList.remove("active");
+      toggle.setAttribute("aria-expanded", "false");
       toggle.setAttribute("aria-label", window.currentLang === "el" ? "Μενού" : "Menu");
       toggle.setAttribute("title", window.currentLang === "el" ? "Μενού" : "Menu");
       navMenu.classList.remove("open");
@@ -175,6 +184,13 @@
     // Close on Escape key
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && navMenu.classList.contains("open")) {
+        closeMenu();
+      }
+    });
+
+    // Unlock body scroll & close drawer if viewport resizes to desktop
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 992 && navMenu.classList.contains("open")) {
         closeMenu();
       }
     });
@@ -245,8 +261,8 @@
     }
     // 3. Substring match
     for (let i = 0; i < selectEl.options.length; i++) {
-      const optText = selectEl.options[i].text.toLowerCase();
-      if (optText.includes(target) || target.includes(optText)) {
+      const optText = selectEl.options[i].text.toLowerCase().trim();
+      if (optText && (optText.includes(target) || target.includes(optText))) {
         selectEl.selectedIndex = i;
         return;
       }
@@ -255,6 +271,101 @@
     if (target.includes("εκδρομή") || target.includes("tour") || target.includes("άλλο") || target.includes("custom")) {
       selectEl.value = "custom";
     }
+  }
+
+  // Helpers for Booking Datetime (iOS/Android friendly default, min & clear validation)
+  function formatLocalDatetimeInput(dateObj) {
+    const pad = (n) => String(n).padStart(2, "0");
+    const yyyy = dateObj.getFullYear();
+    const mm = pad(dateObj.getMonth() + 1);
+    const dd = pad(dateObj.getDate());
+    const hh = pad(dateObj.getHours());
+    const min = pad(dateObj.getMinutes());
+    return `${yyyy}-${mm}-${dd}T${hh}:${min}`;
+  }
+
+  function formatReadableDatetime(isoLocal) {
+    if (!isoLocal || !isoLocal.includes("T")) return isoLocal || "";
+    const [datePart, timePart] = isoLocal.split("T");
+    const [yyyy, mm, dd] = datePart.split("-");
+    if (!yyyy || !mm || !dd) return isoLocal;
+    return `${dd}/${mm}/${yyyy} ${timePart}`;
+  }
+
+  function getDefaultPickupDatetime() {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    d.setHours(10, 0, 0, 0);
+    return formatLocalDatetimeInput(d);
+  }
+
+  function validateDatetimeField(showError = true) {
+    const dtInput = document.getElementById("field-datetime");
+    const errorEl = document.getElementById("datetime-error-msg");
+    if (!dtInput) return true;
+
+    const lang = window.currentLang || "el";
+    let errorMsg = "";
+
+    if (!dtInput.value) {
+      errorMsg = lang === "el"
+        ? "Παρακαλούμε επιλέξτε ημερομηνία και ώρα παραλαβής."
+        : "Please select a pickup date and time.";
+    } else {
+      const selectedDate = new Date(dtInput.value);
+      const minAllowed = new Date(Date.now() - 5 * 60000);
+      if (Number.isNaN(selectedDate.getTime())) {
+        errorMsg = lang === "el"
+          ? "Παρακαλούμε εισάγετε έγκυρη ημερομηνία και ώρα."
+          : "Please enter a valid pickup date and time.";
+      } else if (selectedDate < minAllowed) {
+        errorMsg = lang === "el"
+          ? "Η ημερομηνία και ώρα παραλαβής δεν μπορεί να είναι στο παρελθόν."
+          : "Pickup date and time cannot be in the past.";
+      }
+    }
+
+    dtInput.setCustomValidity(errorMsg);
+
+    if (errorEl) {
+      if (errorMsg && showError) {
+        errorEl.textContent = errorMsg;
+        errorEl.style.display = "block";
+        dtInput.classList.add("is-invalid");
+      } else {
+        errorEl.textContent = "";
+        errorEl.style.display = "none";
+        dtInput.classList.remove("is-invalid");
+      }
+    }
+
+    return !errorMsg;
+  }
+
+  function updateDatetimeValidationLanguage(lang) {
+    const dtInput = document.getElementById("field-datetime");
+    const errorEl = document.getElementById("datetime-error-msg");
+    if (!dtInput) return;
+    if (errorEl && errorEl.style.display === "block") {
+      validateDatetimeField(true);
+    }
+  }
+
+  function initDatetimeField() {
+    const dtInput = document.getElementById("field-datetime");
+    if (!dtInput) return;
+
+    const now = new Date();
+    now.setSeconds(0, 0);
+    dtInput.min = formatLocalDatetimeInput(now);
+
+    if (!dtInput.value) {
+      dtInput.value = getDefaultPickupDatetime();
+    }
+
+    dtInput.addEventListener("input", () => validateDatetimeField(true));
+    dtInput.addEventListener("change", () => validateDatetimeField(true));
+    dtInput.addEventListener("invalid", () => validateDatetimeField(true));
   }
 
   // 5. Booking Form Autofill & Sync
@@ -267,17 +378,42 @@
     const dropoffParam = urlParams.get("dropoff");
     const pickupTextParam = urlParams.get("pickupText");
     const dropoffTextParam = urlParams.get("dropoffText");
+    const typeParam = urlParams.get("type");
     const paxParam = urlParams.get("pax");
     const tourTitleParam = urlParams.get("title");
     const tourIdParam = urlParams.get("tour");
+    const vehicleIdParam = urlParams.get("vehicle");
+    const lang = window.currentLang || "el";
 
     let payload = null;
-    if (pickupParam || dropoffParam || tourTitleParam || tourIdParam) {
+    if (pickupParam || dropoffParam || typeParam || tourTitleParam || tourIdParam || vehicleIdParam) {
+      let resolvedTourTitle = tourTitleParam || "";
+      if (tourIdParam && Array.isArray(window.TOURS_DATA)) {
+        const matchedTour = window.TOURS_DATA.find(t => t.id === tourIdParam);
+        if (matchedTour) {
+          resolvedTourTitle = lang === "el" ? matchedTour.titleEl : matchedTour.titleEn;
+        }
+      }
+
+      let resolvedVehicleName = "";
+      if (vehicleIdParam && Array.isArray(window.FLEET_DATA)) {
+        const matchedVehicle = window.FLEET_DATA.find(v => v.id === vehicleIdParam);
+        if (matchedVehicle) {
+          resolvedVehicleName = `${lang === "el" ? matchedVehicle.nameEl : matchedVehicle.nameEn} (${matchedVehicle.passengers})`;
+        }
+      }
+
+      const tourPrefix = lang === "el" ? "Εκδρομή:" : "Tour:";
+      const tourDropoffText = resolvedTourTitle ? `${tourPrefix} ${resolvedTourTitle}` : "";
+
       payload = {
         pickupId: pickupParam || "",
-        pickup: pickupTextParam || (pickupParam ? decodeURIComponent(pickupParam) : ""),
-        dropoffId: dropoffParam || "",
-        dropoff: dropoffTextParam || (dropoffParam ? decodeURIComponent(dropoffParam) : (tourTitleParam ? `Εκδρομή: ${decodeURIComponent(tourTitleParam)}` : "")),
+        pickup: pickupTextParam || pickupParam || "",
+        dropoffId: dropoffParam || (tourIdParam || tourTitleParam ? "custom" : ""),
+        dropoff: dropoffTextParam || dropoffParam || tourDropoffText,
+        tourTitle: resolvedTourTitle,
+        vehicleName: resolvedVehicleName,
+        tripType: typeParam === "roundtrip" ? "roundtrip" : "oneway",
         passengers: paxParam || "1"
       };
     } else {
@@ -294,6 +430,9 @@
 
     if (payload) {
       populateBookingForm(payload);
+      if (window.siteCalculator && typeof window.siteCalculator.syncFromPayload === "function") {
+        window.siteCalculator.syncFromPayload(payload);
+      }
     }
   }
 
@@ -301,6 +440,7 @@
     if (!data) return;
     const pickupSelect = document.getElementById("field-pickup");
     const dropoffSelect = document.getElementById("field-dropoff");
+    const tripTypeSelect = document.getElementById("field-trip-type");
     const paxInput = document.getElementById("field-passengers");
     const notesInput = document.getElementById("field-notes");
 
@@ -310,23 +450,37 @@
     if (dropoffSelect && (data.dropoffId || data.dropoff)) {
       selectOptionByValueOrText(dropoffSelect, data.dropoffId || data.dropoff);
     }
+    if (tripTypeSelect && data.tripType) {
+      tripTypeSelect.value = data.tripType === "roundtrip" ? "roundtrip" : "oneway";
+    }
     if (paxInput && data.passengers) {
       paxInput.value = data.passengers;
     }
 
     if (notesInput) {
-      const notesParts = [];
-      if (data.dropoff && (data.dropoff.startsWith("Εκδρομή:") || data.dropoff.startsWith("Tour:"))) {
-        notesParts.push(data.dropoff);
-      }
-      if (data.tripType) {
-        notesParts.push(data.tripType === "roundtrip" ? "Τύπος: Μετ' Επιστροφής (Round-Trip)" : "Τύπος: Απλή Μετάβαση (One-Way)");
-      }
-      if (notesParts.length > 0) {
-        const addedNotes = notesParts.join(" | ");
-        if (!notesInput.value.includes(addedNotes)) {
-          notesInput.value = notesInput.value ? `${notesInput.value}\n${addedNotes}` : addedNotes;
+      const lang = window.currentLang || "el";
+      const tourPrefix = lang === "el" ? "Εκδρομή:" : "Tour:";
+      const vehiclePrefix = lang === "el" ? "Όχημα:" : "Vehicle:";
+      const tourNote = data.tourTitle
+        ? `${tourPrefix} ${data.tourTitle}`
+        : (data.dropoff && (data.dropoff.startsWith("Εκδρομή:") || data.dropoff.startsWith("Tour:")) ? data.dropoff : "");
+      const vehicleNote = data.vehicleName ? `${vehiclePrefix} ${data.vehicleName}` : "";
+
+      if (tourNote || vehicleNote) {
+        let lines = notesInput.value
+          .split("\n")
+          .map(line => line.trim())
+          .filter(Boolean);
+
+        if (tourNote) {
+          lines = lines.filter(line => !line.startsWith("Εκδρομή:") && !line.startsWith("Tour:"));
+          lines.unshift(tourNote);
         }
+        if (vehicleNote) {
+          lines = lines.filter(line => !line.startsWith("Όχημα:") && !line.startsWith("Vehicle:"));
+          lines.unshift(vehicleNote);
+        }
+        notesInput.value = lines.join("\n");
       }
     }
   }
@@ -346,9 +500,12 @@
       const name = document.getElementById("field-name")?.value.trim() || "";
       const pickupEl = document.getElementById("field-pickup");
       const dropoffEl = document.getElementById("field-dropoff");
+      const tripTypeEl = document.getElementById("field-trip-type");
       const pickup = (pickupEl && pickupEl.options && pickupEl.options[pickupEl.selectedIndex]?.text) || pickupEl?.value?.trim() || "";
       const dropoff = (dropoffEl && dropoffEl.options && dropoffEl.options[dropoffEl.selectedIndex]?.text) || dropoffEl?.value?.trim() || "";
-      const datetime = document.getElementById("field-datetime")?.value || "";
+      const tripTypeText = (tripTypeEl && tripTypeEl.options && tripTypeEl.options[tripTypeEl.selectedIndex]?.text) || (tripTypeEl?.value === "roundtrip" ? (lang === "el" ? "Μετ' Επιστροφής (-10%)" : "Round-Trip (-10%)") : (lang === "el" ? "Απλή Μετάβαση" : "One-Way"));
+      const rawDatetime = document.getElementById("field-datetime")?.value || "";
+      const datetime = formatReadableDatetime(rawDatetime);
       const passengers = document.getElementById("field-passengers")?.value || "";
       const luggage = document.getElementById("field-luggage")?.value || "";
       const childSeat = document.getElementById("field-child-seat")?.checked ? "Ναι / Yes" : "Όχι / No";
@@ -361,6 +518,7 @@
           `👤 *Όνομα:* ${name || "Δεν ορίστηκε"}\n` +
           `📍 *Παραλαβή:* ${pickup || "Δεν ορίστηκε"}\n` +
           `🏁 *Προορισμός:* ${dropoff || "Δεν ορίστηκε"}\n` +
+          `🔄 *Τύπος Διαδρομής:* ${tripTypeText}\n` +
           `📅 *Ημερομηνία/Ώρα:* ${datetime || "Κατόπιν συνεννόησης"}\n` +
           `👥 *Επιβάτες:* ${passengers || "1"}\n` +
           `🧳 *Αποσκευές:* ${luggage || "-"}\n` +
@@ -374,6 +532,7 @@
           `👤 *Name:* ${name || "Not specified"}\n` +
           `📍 *Pickup:* ${pickup || "Not specified"}\n` +
           `🏁 *Drop-off:* ${dropoff || "Not specified"}\n` +
+          `🔄 *Trip Type:* ${tripTypeText}\n` +
           `📅 *Date & Time:* ${datetime || "To be arranged"}\n` +
           `👥 *Passengers:* ${passengers || "1"}\n` +
           `🧳 *Luggage:* ${luggage || "-"}\n` +
@@ -397,6 +556,12 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
+      if (formId === "booking-form" && !validateDatetimeField(true)) {
+        const dtInput = document.getElementById("field-datetime");
+        if (dtInput) dtInput.focus();
+        return;
+      }
+
       const submitBtn = form.querySelector('button[type="submit"]');
       const originalBtnText = submitBtn ? submitBtn.innerHTML : "";
       if (submitBtn) {
@@ -412,11 +577,14 @@
       const formData = new FormData(form);
       const rawObject = Object.fromEntries(formData.entries());
 
-      // Ανάκτηση ευανάγνωστων κειμένων από τα dropdowns τοποθεσιών
+      // Ανάκτηση ευανάγνωστων κειμένων από τα dropdowns τοποθεσιών & τύπου διαδρομής
       const pickupSelect = form.querySelector("#field-pickup");
       const dropoffSelect = form.querySelector("#field-dropoff");
+      const tripTypeSelect = form.querySelector("#field-trip-type");
       const pickupText = (pickupSelect && pickupSelect.options[pickupSelect.selectedIndex]?.text) || rawObject.pickup || "";
       const dropoffText = (dropoffSelect && dropoffSelect.options[dropoffSelect.selectedIndex]?.text) || rawObject.dropoff || "";
+      const tripTypeText = (tripTypeSelect && tripTypeSelect.options[tripTypeSelect.selectedIndex]?.text) || rawObject.trip_type || "-";
+      const formattedDatetime = formatReadableDatetime(rawObject.datetime);
 
       const targetEmail = "paulostzernias@gmail.com";
       const configKey = window.SITE_CONFIG?.web3forms?.accessKey;
@@ -427,33 +595,59 @@
 
       if (hasCustomWeb3Key) {
         endpoint = "https://api.web3forms.com/submit";
-        payload = {
-          ...rawObject,
-          access_key: configKey,
-          from_name: "VIP MiniBus Transfers Crete",
-          to: targetEmail,
-          pickup: pickupText,
-          dropoff: dropoffText,
-          subject: `Νέο Αίτημα VIP Transfer Κρήτης (${rawObject.name || "Client"})`
-        };
+        if (formId === "contact-form") {
+          payload = {
+            ...rawObject,
+            access_key: configKey,
+            from_name: "VIP MiniBus Transfers Crete Contact",
+            to: targetEmail,
+            subject: `Νέο Μήνυμα Επικοινωνίας (${rawObject.name || "Client"})`
+          };
+        } else {
+          payload = {
+            ...rawObject,
+            access_key: configKey,
+            from_name: "VIP MiniBus Transfers Crete",
+            to: targetEmail,
+            pickup: pickupText,
+            dropoff: dropoffText,
+            trip_type: tripTypeText,
+            datetime: formattedDatetime || rawObject.datetime || "",
+            subject: `Νέο Αίτημα VIP Transfer Κρήτης (${rawObject.name || "Client"})`
+          };
+        }
       } else {
         // Άμεση αποστολή στο paulostzernias@gmail.com μέσω FormSubmit AJAX
-        payload = {
-          _subject: `Νέο Αίτημα VIP Transfer Κρήτης (${rawObject.name || "Πελάτης"})`,
-          _template: "table",
-          _captcha: "false",
-          _replyto: rawObject.email || "",
-          "Ονοματεπώνυμο": rawObject.name || "-",
-          "Email": rawObject.email || "-",
-          "Τηλέφωνο": rawObject.phone || "-",
-          "Σημείο Παραλαβής (Κρήτη)": pickupText || "-",
-          "Προορισμός (Κρήτη)": dropoffText || "-",
-          "Ημερομηνία & Ώρα": rawObject.datetime || "Κατόπιν συνεννόησης",
-          "Επιβάτες": rawObject.passengers || "1",
-          "Αποσκευές": rawObject.luggage || "0",
-          "Παιδικό Κάθισμα": rawObject.child_seat ? "Ναι" : "Όχι",
-          "Σημειώσεις / Μήνυμα": rawObject.notes || rawObject.message || "-"
-        };
+        if (formId === "contact-form") {
+          payload = {
+            _subject: `Νέο Μήνυμα Επικοινωνίας - VIP MiniBus Crete (${rawObject.name || "Επισκέπτης"})`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: rawObject.email || "",
+            "Ονοματεπώνυμο": rawObject.name || "-",
+            "Email": rawObject.email || "-",
+            "Τηλέφωνο": rawObject.phone || "-",
+            "Μήνυμα / Ερώτημα": rawObject.message || rawObject.notes || "-"
+          };
+        } else {
+          payload = {
+            _subject: `Νέο Αίτημα VIP Transfer Κρήτης (${rawObject.name || "Πελάτης"})`,
+            _template: "table",
+            _captcha: "false",
+            _replyto: rawObject.email || "",
+            "Ονοματεπώνυμο": rawObject.name || "-",
+            "Email": rawObject.email || "-",
+            "Τηλέφωνο": rawObject.phone || "-",
+            "Σημείο Παραλαβής (Κρήτη)": pickupText || "-",
+            "Προορισμός (Κρήτη)": dropoffText || "-",
+            "Τύπος Διαδρομής": tripTypeText,
+            "Ημερομηνία & Ώρα": formattedDatetime || "Κατόπιν συνεννόησης",
+            "Επιβάτες": rawObject.passengers || "1",
+            "Αποσκευές": rawObject.luggage || "0",
+            "Παιδικό Κάθισμα": rawObject.child_seat ? "Ναι" : "Όχι",
+            "Σημειώσεις / Μήνυμα": rawObject.notes || rawObject.message || "-"
+          };
+        }
       }
 
       try {
@@ -478,6 +672,11 @@
             statusBox.style.display = "block";
           }
           form.reset();
+          const dtInput = document.getElementById("field-datetime");
+          if (dtInput) {
+            dtInput.value = getDefaultPickupDatetime();
+            validateDatetimeField(false);
+          }
         } else {
           throw new Error(result.message || "Submission failed");
         }
@@ -521,7 +720,8 @@
     const track = document.getElementById(trackId);
     const prevBtn = document.getElementById(prevBtnId);
     const nextBtn = document.getElementById(nextBtnId);
-    if (!track) return;
+    if (!track || track.dataset?.carouselBound === "1") return;
+    if (track.dataset) track.dataset.carouselBound = "1";
 
     const getScrollStep = () => {
       const card = track.querySelector(".tour-card, .fleet-card, .card");
@@ -577,6 +777,9 @@
       if (!isDown) return;
       isDown = false;
       track.classList.remove("dragging");
+      if (hasDragged) {
+        setTimeout(() => { hasDragged = false; }, 0);
+      }
     });
 
     track.addEventListener("mousemove", (e) => {
@@ -623,26 +826,29 @@
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    initMobileMenu();
-    initLangSwitchers();
-    initFaqAccordion();
-    initBookingFormAutofill();
-    initWhatsAppTrigger();
-    initPreventHashJumps();
-    initFormSubmit("booking-form", "booking-form-status");
-    initFormSubmit("contact-form", "contact-form-status");
-    
-    // Initialize Carousels (Home Tours, Home Fleet, Dedicated Tours, Dedicated Fleet)
-    setupCarousel("home-tours-preview", "home-tours-prev-btn", "home-tours-next-btn");
-    setupCarousel("home-tours-preview", "tours-prev-btn", "tours-next-btn"); // fallback ID
-    setupCarousel("fleet-preview-container", "home-fleet-prev-btn", "home-fleet-next-btn");
-    setupCarousel("all-tours-container", "all-tours-prev-btn", "all-tours-next-btn");
-    setupCarousel("fleet-detail-container", "fleet-prev-btn", "fleet-next-btn");
+    try {
+      initMobileMenu();
+      initLangSwitchers();
+      initFaqAccordion();
+      setLanguage(window.currentLang, true);
+      initDatetimeField();
+      initBookingFormAutofill();
+      initWhatsAppTrigger();
+      initPreventHashJumps();
+      initFormSubmit("booking-form", "booking-form-status");
+      initFormSubmit("contact-form", "contact-form-status");
+      
+      // Initialize Carousels (Home Tours, Home Fleet, Dedicated Tours, Dedicated Fleet)
+      setupCarousel("home-tours-preview", "home-tours-prev-btn", "home-tours-next-btn");
+      setupCarousel("fleet-preview-container", "home-fleet-prev-btn", "home-fleet-next-btn");
+      setupCarousel("all-tours-container", "all-tours-prev-btn", "all-tours-next-btn");
+      setupCarousel("fleet-detail-container", "fleet-prev-btn", "fleet-next-btn");
 
-    initFleetCardExpansion();
-
-    setLanguage(window.currentLang, true);
-    initScrollReveal();
+      initFleetCardExpansion();
+      initScrollReveal();
+    } finally {
+      document.documentElement.classList.remove("i18n-pending");
+    }
   });
 
 })();

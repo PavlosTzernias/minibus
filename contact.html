@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prevent EL-to-EN language flash on navigation -->
+  <script>
+    try {
+      if (localStorage.getItem("vip_minibus_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1200);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -125,7 +138,7 @@
         
         <!-- Contact Message Form -->
         <div class="card reveal" style="padding: 2.5rem; background: #FFFFFF; border-radius: var(--radius-lg); border: 1px solid #CBD5E1;">
-          <h2 style="font-size: 1.45rem; margin-bottom: 1rem; color: #0B1120;">Στείλτε μας το Μήνυμά σας</h2>
+          <h2 style="font-size: 1.45rem; margin-bottom: 1rem; color: #0B1120;" data-i18n="contactFormTitle">Στείλτε μας το Μήνυμά σας</h2>
           
           <div id="contact-form-status" class="form-status"></div>
 
@@ -145,16 +158,16 @@
             </div>
 
             <div class="form-group" style="margin-bottom: 1rem;">
-              <label for="contact-phone" class="form-label" data-i18n="formPhone">Τηλέφωνο Επικοινωνίας</label>
+              <label for="contact-phone" class="form-label" data-i18n="contactFormPhoneOptional">Τηλέφωνο Επικοινωνίας</label>
               <input type="tel" id="contact-phone" name="phone" class="form-control" placeholder="+30 699 999 9999">
             </div>
 
             <div class="form-group" style="margin-bottom: 1.5rem;">
-              <label for="contact-message" class="form-label">Μήνυμα / Ερώτημα *</label>
-              <textarea id="contact-message" name="message" class="form-control" rows="4" required placeholder="Πώς μπορούμε να σας εξυπηρετήσουμε στην Κρήτη;"></textarea>
+              <label for="contact-message" class="form-label" data-i18n="contactFormMessageLabel">Μήνυμα / Ερώτημα *</label>
+              <textarea id="contact-message" name="message" class="form-control" rows="4" required placeholder="Πώς μπορούμε να σας εξυπηρετήσουμε στην Κρήτη;" data-i18n-placeholder="contactFormMessagePlaceholder"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary btn-block">
+            <button type="submit" class="btn btn-primary btn-block" data-i18n="contactFormSubmitBtn">
               Αποστολή Μηνύματος
             </button>
           </form>

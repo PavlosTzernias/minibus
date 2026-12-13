@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prevent EL-to-EN language flash on navigation -->
+  <script>
+    try {
+      if (localStorage.getItem("vip_minibus_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1200);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -309,7 +322,7 @@
                   <span class="feature-tag">✓ Θύρες Φόρτισης USB & Type-C</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=sprinter-vip-19" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>
@@ -360,7 +373,7 @@
                   <span class="feature-tag">✓ USB Θύρες Φόρτισης</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=sprinter-vip-16" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>
@@ -411,7 +424,7 @@
                   <span class="feature-tag">✓ Φιμέ Τζάμια Προστασίας</span>
                 </div>
                 <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
+                  <a href="booking.html?vehicle=v-class-vip-7" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
                 </div>
               </div>
             </div>
@@ -652,7 +665,7 @@
       <div class="section-header text-center reveal">
         <span class="section-subtitle" data-i18n="whySub">Γιατί να μας Επιλέξετε</span>
         <h2 class="section-title text-black" data-i18n="whyTitle">Η Εμπειρία VIP Μεταφοράς που σας Αξίζει</h2>
-        <p class="section-description section-description-black">Επαγγελματισμός, ασφάλεια και πολυτέλεια σε κάθε διαδρομή στην Κρήτη.</p>
+        <p class="section-description section-description-black" data-i18n="whyDesc">Επαγγελματισμός, ασφάλεια και πολυτέλεια σε κάθε διαδρομή στην Κρήτη.</p>
       </div>
 
       <div class="grid grid-4">

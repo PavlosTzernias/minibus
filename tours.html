@@ -16,6 +16,19 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
+
+  <!-- Prevent EL-to-EN language flash on navigation -->
+  <script>
+    try {
+      if (localStorage.getItem("vip_minibus_lang") === "en") {
+        document.documentElement.lang = "en";
+        document.documentElement.classList.add("i18n-pending");
+        setTimeout(function () {
+          document.documentElement.classList.remove("i18n-pending");
+        }, 1200);
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
@@ -76,7 +89,7 @@
     </div>
   </section>
 
-  <!-- All Tours Grid Container (Rendered dynamically from js/data/routes.js) -->
+  <!-- All Tours Carousel (Pre-rendered in EL for zero-flicker; dynamically replaced on EN switch via renderer.js) -->
   <section class="section section-light">
     <div class="container">
       <div class="carousel-wrapper" style="margin-bottom: 3.5rem;">

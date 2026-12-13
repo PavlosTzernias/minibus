@@ -7,10 +7,10 @@
 
 const SiteRenderer = {
   // Helper για τη δημιουργία καθαρών λευκών placeholder frames με ρητή ένδειξη «ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ»
-  createImageFrame(imgSpec, aspectClass = "aspect-16-9") {
+  createImageFrame(imgSpec, aspectClass = "aspect-16-9", lang = (window.currentLang || "el")) {
     const hasRealSrc = imgSpec && imgSpec.src && imgSpec.src.trim() !== "";
     const placeholderText = imgSpec?.placeholderText || "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: 800x600]";
-    const altText = (window.currentLang === "el" ? imgSpec?.altEl : imgSpec?.altEn) || "ΦΩΤΟΓΡΑΦΙΑ: VIP Mini Bus";
+    const altText = (lang === "el" ? imgSpec?.altEl : imgSpec?.altEn) || "ΦΩΤΟΓΡΑΦΙΑ: VIP Mini Bus";
 
     if (hasRealSrc) {
       return `
@@ -49,7 +49,7 @@ const SiteRenderer = {
 
     return `
       <div class="fleet-card card" data-vehicle-id="${vehicle.id}">
-        ${this.createImageFrame(vehicle.images.hero, "aspect-16-9")}
+        ${this.createImageFrame(vehicle.images.hero, "aspect-16-9", lang)}
         <div class="fleet-card-body">
           <div class="fleet-card-header-minimal">
             <h3 class="fleet-card-title">${title}</h3>
@@ -80,7 +80,7 @@ const SiteRenderer = {
             </div>
 
             <div class="fleet-card-actions" style="margin-top: 1rem;">
-              <a href="booking.html" class="btn btn-primary btn-sm btn-block">
+              <a href="booking.html?vehicle=${encodeURIComponent(vehicle.id)}" class="btn btn-primary btn-sm btn-block">
                 ${lang === "el" ? "Κράτηση Οχήματος" : "Book This Vehicle"}
               </a>
             </div>

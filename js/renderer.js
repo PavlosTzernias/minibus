@@ -146,20 +146,30 @@ const SiteRenderer = {
         </li>
       `).join("");
 
-      card.innerHTML = `
-        <div class="image-frame aspect-16-9">
-          <div class="image-frame-placeholder">
-            <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-              📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-            </div>
-            <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-              <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
-            <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: ${title}</span>
-            <span class="placeholder-dimensions">${tour.placeholderText}</span>
+      const mediaHtml = tour.imageSrc && tour.imageSrc.trim() !== ""
+        ? `
+          <div class="image-frame aspect-16-9">
+            <img src="${tour.imageSrc}" alt="${title}" loading="lazy">
           </div>
-        </div>
+        `
+        : `
+          <div class="image-frame aspect-16-9">
+            <div class="image-frame-placeholder">
+              <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
+                📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
+              </div>
+              <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: ${title}</span>
+              <span class="placeholder-dimensions">${tour.placeholderText}</span>
+            </div>
+          </div>
+        `;
+
+      card.innerHTML = `
+        ${mediaHtml}
 
         <div class="tour-card-body">
           <div class="tour-meta">

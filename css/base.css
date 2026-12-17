@@ -16,7 +16,14 @@ html {
 }
 
 html.i18n-pending body {
-  opacity: 0;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+html.i18n-pending *,
+html.i18n-pending *::before,
+html.i18n-pending *::after {
+  transition: none !important;
 }
 
 body {

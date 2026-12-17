@@ -31,12 +31,17 @@
 
     document.documentElement.lang = lang;
 
-    // Αν είναι η αρχική φόρτωση και η γλώσσα είναι Ελληνικά (η HTML είναι ήδη γραμμένη στα Ελληνικά),
-    // δεν πειράζουμε τα text nodes για να αποφύγουμε οποιοδήποτε στιγμιαίο reflow / τρεμόπαιγμα γραμματοσειράς.
+    // Στην αρχική φόρτωση στα Ελληνικά, δεν πειράζουμε τα στατικά [data-i18n] nodes,
+    // αλλά αποδίδουμε πάντα τον στόλο, τις εκδρομές και τα dropdowns από τα κεντρικά αρχεία δεδομένων (Single Source of Truth).
     if (isInitial && lang === "el") {
       if (window.SiteRenderer) {
+        if (document.getElementById("fleet-preview-container")) SiteRenderer.renderFleetPreview("fleet-preview-container");
+        if (document.getElementById("fleet-detail-container")) SiteRenderer.renderFleetPage("fleet-detail-container");
+        if (document.getElementById("all-tours-container")) SiteRenderer.renderTours("all-tours-container");
+        if (document.getElementById("home-tours-preview")) SiteRenderer.renderTours("home-tours-preview");
         SiteRenderer.injectCentralData();
       }
+      updateBookingDropdownLanguage(lang);
       return;
     }
 
@@ -81,15 +86,20 @@
     }
   }
 
-  // Helper για ανανέωση των dropdowns στην Κράτηση κατά την αλλαγή γλώσσας
+  // Helper για ανανέωση των dropdowns στην Κράτηση (Single Source of Truth από routes.js)
   function updateBookingDropdownLanguage(lang) {
     const locations = window.CRETE_LOCATIONS || [];
     if (!locations.length) return;
 
+    const defaults = {
+      "field-pickup": "airport-her",
+      "field-dropoff": "elounda"
+    };
+
     ["field-pickup", "field-dropoff"].forEach(id => {
       const select = document.getElementById(id);
       if (!select) return;
-      const currentVal = select.value;
+      const currentVal = select.value || defaults[id];
       select.innerHTML = "";
       locations.forEach(loc => {
         const option = document.createElement("option");
@@ -847,6 +857,8 @@
       initFleetCardExpansion();
       initScrollReveal();
     } finally {
+      // Flush final styles before removing i18n-pending so buttons never transition EL -> EN
+      void document.documentElement.offsetHeight;
       document.documentElement.classList.remove("i18n-pending");
     }
   });

@@ -13,11 +13,15 @@
   
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/variables.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/base.css?v=2">
+  <link rel="stylesheet" href="css/components.css?v=2">
   <link rel="stylesheet" href="css/animations.css">
 
-  <!-- Prevent EL-to-EN language flash on navigation -->
+  <!-- Prevent EL-to-EN language flash & button transition flicker on navigation -->
+  <style>
+    html.i18n-pending body { opacity: 0 !important; visibility: hidden !important; }
+    html.i18n-pending *, html.i18n-pending *::before, html.i18n-pending *::after { transition: none !important; }
+  </style>
   <script>
     try {
       if (localStorage.getItem("vip_minibus_lang") === "en") {
@@ -277,158 +281,7 @@
       <div class="carousel-wrapper">
         <button type="button" class="carousel-arrow prev" id="home-fleet-prev-btn" aria-label="Προηγούμενο Όχημα">‹</button>
         <div id="fleet-preview-container" class="carousel-track fleet-carousel-track">
-          <!-- Vehicle 1: Mercedes Sprinter VIP 19+1 -->
-          <div class="fleet-card card" data-vehicle-id="sprinter-vip-19">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <circle cx="8" cy="19" r="2"></circle>
-                  <circle cx="16" cy="19" r="2"></circle>
-                  <path d="M16 8h2l3 4v3h-5V8z"></path>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Mercedes-Benz Sprinter VIP 19+1</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: 800x600]</span>
-              </div>
-            </div>
-            <div class="fleet-card-body">
-              <div class="fleet-card-header-minimal">
-                <h3 class="fleet-card-title">Mercedes-Benz Sprinter VIP Edition</h3>
-                <span class="badge badge-gold" style="font-size: 0.8rem; align-self: flex-start;">19+1 Θέσεις</span>
-              </div>
-              <button type="button" class="btn-fleet-toggle" aria-expanded="false">
-                <span class="toggle-text-more">Περισσότερες Πληροφορίες ↓</span>
-                <span class="toggle-text-less" style="display: none;">Λιγότερα ↑</span>
-              </button>
-              <div class="fleet-extra-info" style="display: none;">
-                <p class="text-muted fleet-desc" style="font-size: 0.925rem; margin: 0.8rem 0 1rem 0; line-height: 1.5;">Η ναυαρχίδα των μεταφορών μας στην Κρήτη. Ασύγκριτη άνεση, πολυτέλεια και ασφάλεια για transfers αεροδρομίων, λιμανιών, ξενοδοχείων και εκδρομές.</p>
-                <div class="fleet-meta" style="margin-bottom: 0.85rem;">
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>19 + 1 Επιβάτες</span>
-                  </div>
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>18-20 Μεγάλες Βαλίτσες + Χειραποσκευές</span>
-                  </div>
-                </div>
-                <div class="features-list" style="margin-bottom: 1rem;">
-                  <span class="feature-tag">✓ Ανατομικά Δερμάτινα Καθίσματα</span>
-                  <span class="feature-tag">✓ Δωρεάν High-Speed Wi-Fi</span>
-                  <span class="feature-tag">✓ Διζωνικός Αυτόματος Κλιματισμός (A/C)</span>
-                  <span class="feature-tag">✓ Θύρες Φόρτισης USB & Type-C</span>
-                </div>
-                <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html?vehicle=sprinter-vip-19" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Vehicle 2: Mercedes Sprinter Executive 16+1 -->
-          <div class="fleet-card card" data-vehicle-id="sprinter-vip-16">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <circle cx="8" cy="19" r="2"></circle>
-                  <circle cx="16" cy="19" r="2"></circle>
-                  <path d="M16 8h2l3 4v3h-5V8z"></path>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Mercedes-Benz Sprinter Executive 16+1</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: 800x600]</span>
-              </div>
-            </div>
-            <div class="fleet-card-body">
-              <div class="fleet-card-header-minimal">
-                <h3 class="fleet-card-title">Mercedes-Benz Sprinter Executive</h3>
-                <span class="badge badge-gold" style="font-size: 0.8rem; align-self: flex-start;">16+1 Θέσεις</span>
-              </div>
-              <button type="button" class="btn-fleet-toggle" aria-expanded="false">
-                <span class="toggle-text-more">Περισσότερες Πληροφορίες ↓</span>
-                <span class="toggle-text-less" style="display: none;">Λιγότερα ↑</span>
-              </button>
-              <div class="fleet-extra-info" style="display: none;">
-                <p class="text-muted fleet-desc" style="font-size: 0.925rem; margin: 0.8rem 0 1rem 0; line-height: 1.5;">Ιδανική επιλογή για μεσαίου μεγέθους ομάδες, οικογένειες και εταιρικά στελέχη που αναζητούν άνεση και ευελιξία στις διαδρομές της Κρήτης.</p>
-                <div class="fleet-meta" style="margin-bottom: 0.85rem;">
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>16 + 1 Επιβάτες</span>
-                  </div>
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>16 Μεγάλες Βαλίτσες + Χειραποσκευές</span>
-                  </div>
-                </div>
-                <div class="features-list" style="margin-bottom: 1rem;">
-                  <span class="feature-tag">✓ Ανακλινόμενα Δερμάτινα Καθίσματα</span>
-                  <span class="feature-tag">✓ Δωρεάν High-Speed Wi-Fi</span>
-                  <span class="feature-tag">✓ Ισχυρός Κλιματισμός Επιβατών</span>
-                  <span class="feature-tag">✓ USB Θύρες Φόρτισης</span>
-                </div>
-                <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html?vehicle=sprinter-vip-16" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Vehicle 3: Mercedes-Benz V-Class VIP 7+1 -->
-          <div class="fleet-card card" data-vehicle-id="v-class-vip-7">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-                  <circle cx="8" cy="19" r="2"></circle>
-                  <circle cx="16" cy="19" r="2"></circle>
-                  <path d="M16 8h2l3 4v3h-5V8z"></path>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Mercedes-Benz V-Class VIP Minivan 7+1</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: 800x600]</span>
-              </div>
-            </div>
-            <div class="fleet-card-body">
-              <div class="fleet-card-header-minimal">
-                <h3 class="fleet-card-title">Mercedes-Benz V-Class VIP</h3>
-                <span class="badge badge-gold" style="font-size: 0.8rem; align-self: flex-start;">7+1 Θέσεις</span>
-              </div>
-              <button type="button" class="btn-fleet-toggle" aria-expanded="false">
-                <span class="toggle-text-more">Περισσότερες Πληροφορίες ↓</span>
-                <span class="toggle-text-less" style="display: none;">Λιγότερα ↑</span>
-              </button>
-              <div class="fleet-extra-info" style="display: none;">
-                <p class="text-muted fleet-desc" style="font-size: 0.925rem; margin: 0.8rem 0 1rem 0; line-height: 1.5;">Η απόλυτη πολυτέλεια σε premium VIP minivan. Ιδανικό για VIP transfers, honeymooners και ιδιωτικές περιηγήσεις υψηλού κύρους.</p>
-                <div class="fleet-meta" style="margin-bottom: 0.85rem;">
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                    <span>7 + 1 Επιβάτες</span>
-                  </div>
-                  <div class="fleet-meta-item">
-                    <svg class="fleet-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-                    <span>7-8 Μεγάλες Βαλίτσες + Χειραποσκευές</span>
-                  </div>
-                </div>
-                <div class="features-list" style="margin-bottom: 1rem;">
-                  <span class="feature-tag">✓ VIP Δερμάτινα Καθίσματα</span>
-                  <span class="feature-tag">✓ Δωρεάν High-Speed Wi-Fi</span>
-                  <span class="feature-tag">✓ Climatronic Πολλαπλών Ζωνών</span>
-                  <span class="feature-tag">✓ Φιμέ Τζάμια Προστασίας</span>
-                </div>
-                <div class="fleet-card-actions" style="margin-top: 1rem;">
-                  <a href="booking.html?vehicle=v-class-vip-7" class="btn btn-primary btn-sm btn-block">Κράτηση Οχήματος</a>
-                </div>
-              </div>
-            </div>
-          </div>
+          <!-- Rendered dynamically from js/data/fleet.js (Single Source of Truth) -->
         </div>
         <button type="button" class="carousel-arrow next" id="home-fleet-next-btn" aria-label="Επόμενο Όχημα">›</button>
       </div>
@@ -451,200 +304,7 @@
       <div class="carousel-wrapper">
         <button type="button" class="carousel-arrow prev" id="home-tours-prev-btn" aria-label="Προηγούμενη Εκδρομή">‹</button>
         <div id="home-tours-preview" class="carousel-track tours-carousel-track" style="margin-bottom: 2.5rem;">
-          <!-- Tour 1 -->
-          <div class="tour-card card">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Ανάκτορο Κνωσού, Αρχαιολογικό Μουσείο & Ιστορικό Ηράκλειο</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Κνωσός & Ηράκλειο - 800x600]</span>
-              </div>
-            </div>
-            <div class="tour-card-body">
-              <div class="tour-meta">
-                <span class="badge badge-gold">Μισή Ημέρα (Half-Day)</span>
-                <span>🕒 4 - 5 Ώρες</span>
-                <span>📍 ~40 km</span>
-              </div>
-              <h3 class="tour-title">Ανάκτορο Κνωσού, Αρχαιολογικό Μουσείο & Ιστορικό Ηράκλειο</h3>
-              <p class="tour-desc">Γνωρίστε την καρδιά του Μινωικού Πολιτισμού στο θρυλικό Ανάκτορο της Κνωσού, το παγκοσμίου φήμης Μουσείο και το Ενετικό Κάστρο Κούλες.</p>
-              <ul class="tour-highlights">
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Επίσκεψη στο Ανάκτορο της Κνωσού & Αίθουσα του Θρόνου</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Αρχαιολογικό Μουσείο Ηρακλείου με τα μινωικά αριστουργήματα</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ενετικό Λιμάνι, Φρούριο Κούλες & Κρήνη Μοροζίνι (Λιοντάρια)</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ελεύθερος χρόνος για καφέ και κρητική γαστρονομία στο κέντρο</span></li>
-              </ul>
-              <div class="tour-footer">
-                <div>
-                  <div class="tour-price-from">Από</div>
-                  <div class="tour-price-val">180€</div>
-                </div>
-                <a href="booking.html?tour=tour-knossos-heraklion&title=%CE%91%CE%BD%CE%AC%CE%BA%CF%84%CE%BF%CF%81%CE%BF%20%CE%9A%CE%BD%CF%89%CF%83%CE%BF%CF%8D" class="btn btn-primary btn-sm">Κράτηση Εκδρομής</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tour 2 -->
-          <div class="tour-card card">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Ελούντα, Νήσος Σπιναλόγκα & Άγιος Νικόλαος</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ελούντα & Σπιναλόγκα - 800x600]</span>
-              </div>
-            </div>
-            <div class="tour-card-body">
-              <div class="tour-meta">
-                <span class="badge badge-gold">Ημερήσια (Full-Day)</span>
-                <span>🕒 6 - 7 Ώρες</span>
-                <span>📍 ~140 km</span>
-              </div>
-              <h3 class="tour-title">Ελούντα, Νήσος Σπιναλόγκα & Άγιος Νικόλαος</h3>
-              <p class="tour-desc">Μαγευτική εκδρομή στον κόλπο του Μιραμπέλλου: το ιστορικό ενετικό νησί-φρούριο της Σπιναλόγκας, η πολυτελής Ελούντα και η γραφική λίμνη του Αγίου Νικολάου.</p>
-              <ul class="tour-highlights">
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Πανοραμική θέα του κόλπου Μιραμπέλλου</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Επίσκεψη στην Ελούντα & μετάβαση με καραβάκι στη Σπιναλόγκα</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ξενάγηση στο ιστορικό ενετικό οχυρό</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Βόλτα και γεύμα δίπλα στη μυθική λίμνη του Αγίου Νικολάου</span></li>
-              </ul>
-              <div class="tour-footer">
-                <div>
-                  <div class="tour-price-from">Από</div>
-                  <div class="tour-price-val">290€</div>
-                </div>
-                <a href="booking.html?tour=tour-elounda-spinalonga&title=%CE%95%CE%BB%CE%BF%CF%8D%CE%BD%CF%84%CE%B1%2C%20%CE%A3%CF%80%CE%B9%CE%BD%CE%B1%CE%BB%CF%8C%CE%B3%CE%BA%CE%B1" class="btn btn-primary btn-sm">Κράτηση Εκδρομής</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tour 3 -->
-          <div class="tour-card card">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Χανιά: Παλιά Πόλη, Ενετικό Λιμάνι & Χερσόνησος Ακρωτηρίου</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Χανιά & Ενετικό Λιμάνι - 800x600]</span>
-              </div>
-            </div>
-            <div class="tour-card-body">
-              <div class="tour-meta">
-                <span class="badge badge-gold">Ημερήσια (Full-Day)</span>
-                <span>🕒 7 - 8 Ώρες</span>
-                <span>📍 ~280 km</span>
-              </div>
-              <h3 class="tour-title">Χανιά: Παλιά Πόλη, Ενετικό Λιμάνι & Χερσόνησος Ακρωτηρίου</h3>
-              <p class="tour-desc">Η πιο γραφική πόλη της Κρήτης: πλακόστρωτα σοκάκια, ενετικός φάρος, ιστορικές συνοικίες και η επιβλητική Μονή Αγίας Τριάδας των Τζαγκαρόλων.</p>
-              <ul class="tour-highlights">
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Περίπατος στο Παλιό Ενετικό Λιμάνι των Χανίων & Φάρος</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Σοκάκια της παλιάς πόλης (Τοπανάς, Σπλάντζια, Εβραϊκή συνοικία)</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ιστορικοί Τάφοι των Βενιζέλων με πανοραμική θέα</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Επίσκεψη στην εντυπωσιακή Μονή Αγίας Τριάδας των Τζαγκαρόλων</span></li>
-              </ul>
-              <div class="tour-footer">
-                <div>
-                  <div class="tour-price-from">Από</div>
-                  <div class="tour-price-val">340€</div>
-                </div>
-                <a href="booking.html?tour=tour-chania-venetian&title=%CE%A7%CE%B1%CE%BD%CE%B9%CE%AC%2C%20%CE%95%CE%BD%CE%B5%CF%84%CE%B9%CE%BA%CF%8C%20%CE%9B%CE%B9%CE%BC%CE%AC%CE%BD%CE%B9" class="btn btn-primary btn-sm">Κράτηση Εκδρομής</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tour 4 -->
-          <div class="tour-card card">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Ρέθυμνο: Παλιά Πόλη, Φορτέτζα & Ιστορική Μονή Αρκαδίου</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ρέθυμνο & Μονή Αρκαδίου - 800x600]</span>
-              </div>
-            </div>
-            <div class="tour-card-body">
-              <div class="tour-meta">
-                <span class="badge badge-gold">Μισή / Ολοήμερη</span>
-                <span>🕒 5 - 6 Ώρες</span>
-                <span>📍 ~160 km</span>
-              </div>
-              <h3 class="tour-title">Ρέθυμνο: Παλιά Πόλη, Φορτέτζα & Ιστορική Μονή Αρκαδίου</h3>
-              <p class="tour-desc">Αναγεννησιακή γοητεία στο Ρέθυμνο, το μεγαλύτερο σωζόμενο ενετικό φρούριο της Κρήτης (Φορτέτζα) και το ιερό σύμβολο ελευθερίας, η Μονή Αρκαδίου.</p>
-              <ul class="tour-highlights">
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Επίσκεψη στην ιστορική και μαρτυρική Μονή Αρκαδίου</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Περιήγηση στην Ενετική Φορτέτζα του Ρεθύμνου</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Γραφικά ενετικά & οθωμανικά σοκάκια, Κρήνη Ριμόντι</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Χαλαρωτικός καφές στο ενετικό λιμανάκι του Ρεθύμνου</span></li>
-              </ul>
-              <div class="tour-footer">
-                <div>
-                  <div class="tour-price-from">Από</div>
-                  <div class="tour-price-val">260€</div>
-                </div>
-                <a href="booking.html?tour=tour-rethymno-arkadi&title=%CE%A1%CE%AD%CE%B8%CF%85%CE%BC%CE%BD%CE%BF%2C%20%CE%9C%CE%BF%CE%BD%CE%AE%20%CE%91%CF%81%CE%BA%CE%B1%CE%B4%CE%AF%CE%BF%CF%85" class="btn btn-primary btn-sm">Κράτηση Εκδρομής</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tour 5 -->
-          <div class="tour-card card">
-            <div class="image-frame aspect-16-9">
-              <div class="image-frame-placeholder">
-                <div class="badge badge-gold" style="margin-bottom: 0.6rem; font-size: 0.725rem;">
-                  📸 ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ
-                </div>
-                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
-                  <circle cx="12" cy="10" r="3"></circle>
-                </svg>
-                <span class="placeholder-label">ΦΩΤΟΓΡΑΦΙΑ: Νότια Κρήτη: Φαιστός, Γόρτυνα & Παραλία Μάταλα</span>
-                <span class="placeholder-dimensions">[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Νότια Κρήτη & Μάταλα - 800x600]</span>
-              </div>
-            </div>
-            <div class="tour-card-body">
-              <div class="tour-meta">
-                <span class="badge badge-gold">Ημερήσια (Full-Day)</span>
-                <span>🕒 7 - 8 Ώρες</span>
-                <span>📍 ~150 km</span>
-              </div>
-              <h3 class="tour-title">Νότια Κρήτη: Φαιστός, Γόρτυνα & Παραλία Μάταλα</h3>
-              <p class="tour-desc">Διασχίστε την πεδιάδα της Μεσαράς προς το αυθεντικό νότιο κρητικό πέλαγος: Μινωική Φαιστός, ρωμαϊκή Γόρτυνα και οι θρυλικές σπηλιές των χίπις στα Μάταλα.</p>
-              <ul class="tour-highlights">
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Αρχαιολογικός Χώρος Φαιστού με θέα στον Ψηλορείτη</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Ρωμαϊκή Πρωτεύουσα Γόρτυνα & η Αρχαιότερη Νομοθεσία της Ευρώπης</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Μπάνιο στα κρυστάλλινα νερά του Λιβυκού Πελάγους στα Μάταλα</span></li>
-                <li class="tour-highlight-item"><svg class="tour-highlight-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Επίσκεψη στις λαξευτές προϊστορικές σπηλιές των Ματάλων</span></li>
-              </ul>
-              <div class="tour-footer">
-                <div>
-                  <div class="tour-price-from">Από</div>
-                  <div class="tour-price-val">280€</div>
-                </div>
-                <a href="booking.html?tour=tour-south-crete-matala&title=%CE%9D%CF%8C%CF%84%CE%B9%CE%B1%20%CE%9A%CF%81%CE%AE%CF%84%CE%B7%2C%20%CE%9C%CE%AC%CF%84%CE%B1%CE%BB%CE%B1" class="btn btn-primary btn-sm">Κράτηση Εκδρομής</a>
-              </div>
-            </div>
-          </div>
+          <!-- Rendered dynamically from js/data/routes.js (Single Source of Truth) -->
         </div>
         <button type="button" class="carousel-arrow next" id="home-tours-next-btn" aria-label="Επόμενη Εκδρομή">›</button>
       </div>
@@ -820,6 +480,6 @@
   <script src="js/data/i18n.js"></script>
   <script src="js/calculator.js"></script>
   <script src="js/renderer.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/app.js?v=2"></script>
 </body>
 </html>

@@ -136,7 +136,8 @@ const TOURS_DATA = [
       "Venetian Old Port, Koules Fortress & Morosini Lions Fountain",
       "Free time for authentic Cretan coffee and dining in old town"
     ],
-    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Κνωσός & Ηράκλειο - 800x600]"
+    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Κνωσός & Ηράκλειο - 800x600]",
+    imageSrc: ""
   },
   {
     id: "tour-elounda-spinalonga",
@@ -162,7 +163,8 @@ const TOURS_DATA = [
       "Exploration of the UNESCO-nominated Venetian fortress",
       "Stroll and seaside lunch by famous Lake Voulismeni"
     ],
-    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ελούντα & Σπιναλόγκα - 800x600]"
+    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ελούντα & Σπιναλόγκα - 800x600]",
+    imageSrc: ""
   },
   {
     id: "tour-chania-venetian",
@@ -188,7 +190,8 @@ const TOURS_DATA = [
       "Panoramic vistas of Chania gulf from Venizelos Graves",
       "Visit to Renaissance-style Agia Triada Tzagaroli Monastery"
     ],
-    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Χανιά & Ενετικό Λιμάνι - 800x600]"
+    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Χανιά & Ενετικό Λιμάνι - 800x600]",
+    imageSrc: ""
   },
   {
     id: "tour-rethymno-arkadi",
@@ -214,7 +217,8 @@ const TOURS_DATA = [
       "Neoclassical and Ottoman architecture & Rimondi Fountain",
       "Relaxing seafront dining at the scenic Venetian harbor"
     ],
-    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ρέθυμνο & Μονή Αρκαδίου - 800x600]"
+    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Ρέθυμνο & Μονή Αρκαδίου - 800x600]",
+    imageSrc: ""
   },
   {
     id: "tour-south-crete-matala",
@@ -240,11 +244,11 @@ const TOURS_DATA = [
       "Swimming in the crystal Libyan Sea at Matala beach",
       "Exploring the famous sandstone hippie caves"
     ],
-    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Νότια Κρήτη & Μάταλα - 800x600]"
+    placeholderText: "[ΕΔΩ ΜΠΑΙΝΕΙ ΦΩΤΟΓΡΑΦΙΑ: Εκδρομή Νότια Κρήτη & Μάταλα - 800x600]",
+    imageSrc: ""
   }
 ];
 
 window.CRETE_LOCATIONS = CRETE_LOCATIONS;
-window.PICKUP_HUBS = CRETE_LOCATIONS;
 window.getCreteDistanceKm = getCreteDistanceKm;
 window.TOURS_DATA = TOURS_DATA;
